@@ -1,6 +1,8 @@
 # UNRELEASED
 
-# 2.3.0 (to be tagged by the owner; go.izuma.io/go-immutable-radix/v2)
+# 2.3.0 (December 15th, 2026)
+
+Module path: `go.izuma.io/go-immutable-radix/v2` (IzumaNetworks fork of hashicorp/go-immutable-radix).
 
 BUG FIXES
 
@@ -12,6 +14,14 @@ BUG FIXES
     v2.2.0 treated `t.a*` as a byte-prefix glob (`t.axyz` matched).
 * New `wildcard_test.go` with the defect shapes and the shared Gravhl conformance vectors
   (`testdata/perm-vectors.json`, pinned by sha256).
+
+IMPROVEMENTS
+
+* Synced with upstream hashicorp/go-immutable-radix `master` (CI and repo admin only; no library code changes):
+  actions/checkout 7.0.1, actions/setup-go 7.1.0, actions/upload-artifact 7.0.2; removed the two-step PR
+  approval workflow and the unused `.go-version`.
+* CI runs on IzumaNetworks self-hosted runners, on push only, in this repository only, with a read-only token.
+* Removed the hashicorp CODEOWNERS file.
 
 # 2.0.0 (December 15th, 2022)
 
