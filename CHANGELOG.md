@@ -1,5 +1,18 @@
 # UNRELEASED
 
+# 2.3.0 (to be tagged by the owner; go.izuma.io/go-immutable-radix/v2)
+
+BUG FIXES
+
+* `MatchWithWildcards` is segment-aligned on every tree shape (`WildcardSemanticsVersion = 2`):
+  * D1: a leaf edge whose prefix only starts with `*` (mid-segment wildcard such as `t.X.*.list`) no longer
+    matches; v2.2.0 granted every `t.X.<anything>` when a sibling split the node.
+  * D2: `a.*` never matches `a` (or `a.`); v2.2.0 matched while `.*` shared a compressed node with `a`.
+  * D3: a `*` edge matches only when the consumed key ends at a `.` and the child prefix is exactly `*`;
+    v2.2.0 treated `t.a*` as a byte-prefix glob (`t.axyz` matched).
+* New `wildcard_test.go` with the defect shapes and the shared Gravhl conformance vectors
+  (`testdata/perm-vectors.json`, pinned by sha256).
+
 # 2.0.0 (December 15th, 2022)
 
 * Update API to use generics [[GH-43](https://github.com/hashicorp/go-immutable-radix/pull/43))
