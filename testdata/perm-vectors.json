@@ -1,7 +1,7 @@
 {
   "schema": "gravhl perm-vectors v1",
   "version": "1.1.0",
-  "catalog_version": "1.0.0",
+  "catalog_version": "1.1.0",
   "note": "Normative semantics: PQ-SESSION-AUTH-PLAN.md \u00a77A.1-\u00a77A.3. Schema: testdata/README.md. UUIDs are test values.",
   "limits": {"max_segments":8,"max_bytes":160,"max_literal":32,"max_grants_per_user":4096},
   "grammar": [
