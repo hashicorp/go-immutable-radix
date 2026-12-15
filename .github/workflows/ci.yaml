@@ -1,10 +1,15 @@
 name: Run CI Tests
+# Push only: this repo is public and the job runs on our self-hosted runners,
+# so it must never be triggered by pull requests from other forks.
 on: [push]
+permissions:
+  contents: read
 env:
   GO_VERSION: 1.18.4
 jobs:
   run-tests:
-    runs-on: ubuntu-22.04
+    if: github.repository == 'IzumaNetworks/go-immutable-radix'
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
